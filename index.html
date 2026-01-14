@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>WiFi System</title>
+<meta name="viewport"
+content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#111;
+  color:#fff;
+}
+.page{display:none;padding:20px}
+.page.active{display:block}
+
+button{
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border:none;
+  border-radius:8px;
+  font-weight:bold;
+  font-size:16px;
+}
+.btn{background:#1abc9c;color:#000}
+.btn-red{background:#e74c3c;color:#fff}
+
+input,select{
+  width:100%;
+  padding:10px;
+  margin:6px 0;
+  border-radius:6px;
+  border:none;
+}
+
+.error{
+  color:red;
+  font-weight:bold;
+  animation:blink .15s infinite;
+}
+@keyframes blink{
+  50%{opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<!-- STEP 1 -->
+<div id="start" class="page active">
+  <h2>CHOOSE TO GET STARTED</h2>
+  <button class="btn" onclick="go('feedback')">FEEDBACK</button>
+  <button class="btn" onclick="go('comment')">COMMENT</button>
+</div>
+
+<!-- FEEDBACK -->
+<div id="feedback" class="page">
+  <h2>FEEDBACK</h2>
+  <input id="f1" placeholder="Feedback 1">
+  <input id="f2" placeholder="Feedback 2">
+  <button class="btn" onclick="submitData('feedback')">SUBMIT</button>
+</div>
+
+<!-- COMMENT -->
+<div id="comment" class="page">
+  <h2>COMMENT</h2>
+  <input id="c1" placeholder="Comment 1">
+  <input id="c2" placeholder="Comment 2">
+  <button class="btn" onclick="submitData('comment')">SUBMIT</button>
+</div>
+
+<!-- WIFI SYSTEM -->
+<div id="wifi" class="page">
+  <h2>HACKING WIFI SYSTEM</h2>
+
+  <input id="wifiName" placeholder="WIFI NAME">
+
+  <select>
+    <option>Non / Enhanced Open</option>
+    <option>WPA / WPA2 / WPA3‑Personal</option>
+  </select>
+
+  <select>
+    <option>Detect automatically</option>
+    <option>Treat as metered</option>
+    <option>Treat as unmetered</option>
+  </select>
+
+  <select>
+    <option>Use randomized MAC (default)</option>
+    <option>Use device MAC</option>
+  </select>
+
+  <select>
+    <option>Auto Connect ON</option>
+    <option>Auto Connect OFF</option>
+  </select>
+
+  <button class="btn-red" onclick="bypass()">BYPASS</button>
+</div>
+
+<!-- BYPASS -->
+<div id="bypass" class="page">
+  <h3>Initializing...</h3>
+  <p id="randomText"></p>
+</div>
+
+<!-- ERROR -->
+<div id="error" class="page">
+  <h1 class="error" id="errText"></h1>
+</div>
+
+<script>
+const WEBAPP_URL = "https://script.google.com/macros/s/AKfycbz-dMVrKHIm6gMmCAgOlVFEdXXtNwcEK9QkpbCvRqLQhVAH8NXU0ng4zByRwIthCf2I/exec";
+
+function go(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function submitData(type){
+  let field1="", field2="";
+
+  if(type==="comment"){
+    field1=c1.value; field2=c2.value;
+  }else{
+    field1=f1.value; field2=f2.value;
+  }
+
+  fetch(WEBAPP_URL,{
+    method:"POST",
+    body:JSON.stringify({type, field1, field2})
+  });
+
+  go("wifi");
+}
+
+function bypass(){
+  go("bypass");
+  let t = document.getElementById("randomText");
+  let i=0;
+
+  let interval=setInterval(()=>{
+    t.innerText += Math.random().toString(36).substring(2,7)+"\n";
+    i++;
+    if(i>20){
+      clearInterval(interval);
+      showError();
+    }
+  },1000);
+}
+
+function showError(){
+  go("error");
+  let e=document.getElementById("errText");
+  let count=0;
+
+  let err=setInterval(()=>{
+    e.innerText += "ERROR ERROR ERROR\n";
+    navigator.vibrate?.(200);
+    count++;
+    if(count>35) clearInterval(err);
+  },100);
+}
+</script>
+
+</body>
+</html>
